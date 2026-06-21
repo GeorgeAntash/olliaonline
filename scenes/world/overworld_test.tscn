@@ -1,0 +1,112 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/world_root.gd" id="1_world"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
+sky_top_color = Color(0.38, 0.55, 0.78, 1)
+sky_horizon_color = Color(0.72, 0.77, 0.8, 1)
+ground_bottom_color = Color(0.2, 0.22, 0.24, 1)
+ground_horizon_color = Color(0.55, 0.55, 0.55, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("Sky_mat")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.5, 0.55, 0.6, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 2
+
+[sub_resource type="PlaneMesh" id="GroundMesh"]
+size = Vector2(80, 80)
+
+[sub_resource type="StandardMaterial3D" id="GroundMat"]
+albedo_color = Color(0.36, 0.42, 0.32, 1)
+roughness = 0.95
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="BoxMesh" id="BoxMesh"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="BoxMat"]
+albedo_color = Color(0.6, 0.45, 0.35, 1)
+roughness = 0.85
+
+[sub_resource type="BoxShape3D" id="BoxShape"]
+size = Vector3(2, 2, 2)
+
+[node name="OverworldTest" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7071, -0.5, 0.5, 0, 0.7071, 0.7071, -0.7071, -0.5, 0.5, 0, 12, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("GroundMesh")
+surface_material_override/0 = SubResource("GroundMat")
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("GroundShape")
+
+[node name="Obstacles" type="Node3D" parent="."]
+
+[node name="Box1" type="StaticBody3D" parent="Obstacles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, -4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Obstacles/Box1"]
+mesh = SubResource("BoxMesh")
+surface_material_override/0 = SubResource("BoxMat")
+
+[node name="Collision" type="CollisionShape3D" parent="Obstacles/Box1"]
+shape = SubResource("BoxShape")
+
+[node name="Box2" type="StaticBody3D" parent="Obstacles"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -7, 2, 3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Obstacles/Box2"]
+mesh = SubResource("BoxMesh")
+surface_material_override/0 = SubResource("BoxMat")
+
+[node name="Collision" type="CollisionShape3D" parent="Obstacles/Box2"]
+shape = SubResource("BoxShape")
+
+[node name="Box3" type="StaticBody3D" parent="Obstacles"]
+transform = Transform3D(1.5, 0, 0, 0, 3, 0, 0, 0, 1.5, 0, 1.5, -10)
+
+[node name="Mesh" type="MeshInstance3D" parent="Obstacles/Box3"]
+mesh = SubResource("BoxMesh")
+surface_material_override/0 = SubResource("BoxMat")
+
+[node name="Collision" type="CollisionShape3D" parent="Obstacles/Box3"]
+shape = SubResource("BoxShape")
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Spawn0" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Spawn1" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Spawn2" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="Spawn3" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="Players" type="Node3D" parent="."]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://scenes/player/player.tscn")
+spawn_path = NodePath("../Players")

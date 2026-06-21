@@ -1,0 +1,16 @@
+# Godot 4 editor & import cache (regenerated on first open)
+.godot/
+
+# Exported builds
+/build/
+/exports/
+*.exe
+*.pck
+*.zip
+*.dmg
+*.app
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
